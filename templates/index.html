@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VisionVoice AI</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='styles.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.20.0"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+</head>
+
+<body>
+<header>
+    <h1>VisionVoice AI</h1>
+    <p>Your Eyes, Your Voice, Your Independence</p>
+</header>
+
+<main>
+    <section class="welcome">
+        <h2>Welcome to VisionVoice AI</h2>
+        <p>Your intelligent visual assistant. Understand your surroundings through audio.</p>
+    </section>
+
+    <section class="camera">
+        <h2>Live Camera</h2>
+        <video id="video" autoplay playsinline muted></video>
+
+        <div class="buttons">
+            <button onclick="startCamera()">Start Camera</button>
+            <button onclick="stopCamera()">Stop Camera</button>
+        </div>
+
+        <div class="buttons">
+            <button onclick="detectObjects()">Detect Objects</button>
+            <button onclick="readText()">Read Text</button>
+        </div>
+    </section>
+
+    <section class="voice">
+        <h2>Voice Assistant</h2>
+
+        <label for="language">Select Language</label>
+        <select id="language">
+            <option value="en-US">English</option>
+            <option value="te-IN">Telugu</option>
+            <option value="hi-IN">Hindi</option>
+        </select>
+
+        <p id="voiceStatus">Click anywhere on the page to enable voice control.</p>
+        <p id="userText">Your voice command appears here.</p>
+    </section>
+
+    <section class="results">
+        <h2>AI Response</h2>
+        <div id="result">Hello! I am your VisionVoice AI assistant.</div>
+
+        <button onclick="repeatResponse()">Repeat Response</button>
+
+        <h3>Detected Objects</h3>
+        <div id="objects">No objects detected yet.</div>
+
+        <h3>Extracted Text</h3>
+        <div id="textResult">No text scanned yet.</div>
+    </section>
+
+    <section class="safety">
+        <h3>Safety Reminder</h3>
+        <p>This prototype is not a navigation or obstacle avoidance system. Never rely on it for road crossing or avoiding hazards.</p>
+    </section>
+</main>
+
+<footer>
+    <p>VisionVoice AI | Accessible Technology</p>
+</footer>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
